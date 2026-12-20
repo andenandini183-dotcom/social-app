@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Heart, MessageCircle, Trash2 } from 'lucide-react';
 import CommentSection from './CommentSection';
 import { formatPostDate, getInitials } from '../utils/formatDate';
+import { resolveMediaUrl } from '../services/api';
 
 /**
  * Highlights #hashtags in post text with TaskPlanet blue.
@@ -59,7 +60,7 @@ export default function PostCard({ post, currentUser, onToggleLike, onAddComment
         <div className="tp-post-author-row">
           {post.authorProfileImageUrl ? (
             <img
-              src={post.authorProfileImageUrl}
+              src={resolveMediaUrl(post.authorProfileImageUrl)}
               alt={post.authorUsername}
               className="tp-post-avatar-img"
             />
@@ -97,7 +98,7 @@ export default function PostCard({ post, currentUser, onToggleLike, onAddComment
       {post.imageUrl && (
         <div className="tp-post-image-wrap">
           <img
-            src={post.imageUrl}
+            src={resolveMediaUrl(post.imageUrl)}
             alt={`Post by ${post.authorUsername}`}
             className="tp-post-image"
             loading="lazy"

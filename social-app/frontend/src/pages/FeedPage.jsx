@@ -7,6 +7,7 @@ import RewardsBanner from '../components/RewardsBanner';
 import CreatePost from '../components/CreatePost';
 import PostCard from '../components/PostCard';
 import { getInitials } from '../utils/formatDate';
+import { resolveMediaUrl } from '../services/api';
 
 export default function FeedPage() {
   const { user } = useAuth();
@@ -80,7 +81,7 @@ export default function FeedPage() {
         {user && (
           <Link to="/profile" className="tp-search-avatar" title={`Signed in as ${user.username}`}>
             {user.profileImageUrl ? (
-              <img src={user.profileImageUrl} alt={user.username} />
+              <img src={resolveMediaUrl(user.profileImageUrl)} alt={user.username} />
             ) : (
               <span>{getInitials(user.username)}</span>
             )}

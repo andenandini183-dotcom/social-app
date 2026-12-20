@@ -1,7 +1,17 @@
 import axios from 'axios';
 
+const RAW_API_URL = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+export const API_ORIGIN = RAW_API_URL.replace(/\/api$/, '');
+
+export function resolveMediaUrl(url) {
+  if (!url) return '';
+  if (/^(https?:|data:|blob:)/i.test(url)) return url;
+  const path = url.startsWith('/') ? url : `/${url}`;
+  return API_ORIGIN ? `${API_ORIGIN}${path}` : path;
+}
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: API_ORIGIN ? `${API_ORIGIN}/api` : '/api',
 });
 
 api.interceptors.request.use((config) => {

@@ -54,3 +54,30 @@ npm install
 npm run dev
 ```
 Open `http://localhost:5173` in your browser.
+
+## Deploying to Cloudflare
+
+### Frontend (Cloudflare Workers or Pages)
+
+The Express + MongoDB + Multer (`uploads/`) backend should be hosted on a Node.js host (such as Render, Railway, or Fly.io) with MongoDB Atlas, and connected to the Cloudflare-hosted frontend via `VITE_API_URL`.
+
+#### Option A: Cloudflare Workers (Static Assets — repo root `/`)
+1. Import this GitHub repository in **Cloudflare Dashboard → Workers & Pages → Create**.
+2. Leave **Root directory** as `/` (uses root `wrangler.jsonc`).
+3. Set **Deploy command** to `npx wrangler deploy` (leave Build command empty, as `wrangler.jsonc` runs `npm --prefix social-app/frontend ci && npm --prefix social-app/frontend run build`).
+4. Add build environment variable:
+   - `VITE_API_URL` = `https://<your-backend-url>` (no trailing slash)
+
+#### Option B: Cloudflare Pages
+1. Import this GitHub repository in **Cloudflare Dashboard → Workers & Pages → Create → Pages**.
+2. Set:
+   - **Root directory**: `social-app/frontend`
+   - **Build command**: `npm run build`
+   - **Build output directory**: `dist`
+3. Add build environment variable:
+   - `VITE_API_URL` = `https://<your-backend-url>`
+
+Cloudflare Pages handles SPA routing natively (no `_redirects` file is needed), and `public/_headers` configures security headers and immutable caching for `/assets/*`.
+
+### Backend CORS (`social-app/backend`)
+Set `CLIENT_URL` on your backend host to your Cloudflare URL (comma-separated if allowing multiple origins, e.g. `https://taskplanet-social-frontend.pages.dev,https://taskplanet-social-frontend.<subdomain>.workers.dev`).

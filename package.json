@@ -1,0 +1,9 @@
+{
+  "name": "taskplanet-social-app",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "npm --prefix social-app/frontend ci && npm --prefix social-app/frontend run build",
+    "deploy": "npx wrangler deploy"
+  }
+}

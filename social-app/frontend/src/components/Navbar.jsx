@@ -2,6 +2,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { LogOut, Moon, Sun, User as UserIcon, Home, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getInitials } from '../utils/formatDate';
+import { resolveMediaUrl } from '../services/api';
 
 export default function Navbar({ darkMode, onToggleDark, userStats }) {
   const { user, logout } = useAuth();
@@ -65,7 +66,7 @@ export default function Navbar({ darkMode, onToggleDark, userStats }) {
               <Link to="/profile" className="tp-header-avatar-wrap" title={`@${user.username}`}>
                 {user.profileImageUrl ? (
                   <img
-                    src={user.profileImageUrl}
+                    src={resolveMediaUrl(user.profileImageUrl)}
                     alt={user.username}
                     className="tp-header-avatar-img"
                   />

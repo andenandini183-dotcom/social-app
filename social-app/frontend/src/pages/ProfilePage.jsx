@@ -3,6 +3,7 @@ import { usePosts } from '../hooks/usePosts';
 import PostCard from '../components/PostCard';
 import { formatPostDate, getInitials } from '../utils/formatDate';
 import { Calendar, Mail, FileText, Heart } from 'lucide-react';
+import { resolveMediaUrl } from '../services/api';
 
 export default function ProfilePage() {
   const { user } = useAuth();
@@ -19,7 +20,11 @@ export default function ProfilePage() {
       <section className="tp-card tp-profile-card">
         <div className="tp-profile-top">
           {user.profileImageUrl ? (
-            <img src={user.profileImageUrl} alt={user.username} className="tp-profile-avatar-img" />
+            <img
+              src={resolveMediaUrl(user.profileImageUrl)}
+              alt={user.username}
+              className="tp-profile-avatar-img"
+            />
           ) : (
             <div className="tp-profile-avatar-fallback">{getInitials(user.username)}</div>
           )}
