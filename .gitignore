@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Environment variables & secrets (NEVER commit!)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Build output
+dist/
+build/
+
+# Uploaded runtime files
+social-app/backend/uploads/*
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
